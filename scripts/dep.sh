@@ -1,5 +1,12 @@
 #!/bin/bash
-echo "deployement start"
-sudo apt update -y
-sudo apt install apache2 -y
-rm /var/www/html/
+set -e
+
+echo "Deployment started"
+
+apt-get update -y
+apt-get install -y apache2
+
+systemctl enable apache2
+systemctl start apache2
+
+rm -rf /var/www/html/*
